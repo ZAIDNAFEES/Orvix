@@ -1,0 +1,6 @@
+{
+  "name": "YouTube Studio Integration",
+  "description": "Production-ready YouTube integration with Google OAuth 2.0, YouTube Data API v3 channel management, and direct video publishing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

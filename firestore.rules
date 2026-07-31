@@ -1,0 +1,127 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global default-deny fallback
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isDocOwner() {
+      return isSignedIn() && (
+        (resource != null && resource.data.userId == request.auth.uid) ||
+        (resource == null && request.resource.data.userId == request.auth.uid)
+      );
+    }
+
+    // 1. User Profiles
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // 2. Connected Social Accounts
+    match /social_accounts/{accountId} {
+      allow read, write: if isDocOwner();
+    }
+    // Also support camelCase collection name for backwards compatibility
+    match /socialAccounts/{accountId} {
+      allow read, write: if isDocOwner();
+    }
+
+    // 3. Posts
+    match /posts/{postId} {
+      allow read, write: if isDocOwner();
+
+      match /versions/{versionId} {
+        allow read, write: if isSignedIn();
+      }
+    }
+
+    // 16. Hashtag Collections
+    match /hashtag_collections/{collectionId} {
+      allow read, write: if isDocOwner();
+    }
+
+    // 4. Scheduled Posts
+    match /scheduled_posts/{scheduledPostId} {
+      allow read, write: if isDocOwner();
+    }
+
+    // 5. Drafts
+    match /drafts/{draftId} {
+      allow read, write: if isDocOwner();
+
+      match /versions/{versionId} {
+        allow read, write: if isSignedIn();
+      }
+    }
+
+    // 6. Media Library Assets
+    match /media/{mediaId} {
+      allow read, write: if isDocOwner();
+    }
+
+    // 7. Analytics Snapshots
+    match /analytics/{analyticId} {
+      allow read, write: if isDocOwner();
+    }
+
+    // 8. Notifications
+    match /notifications/{notificationId} {
+      allow read, write: if isDocOwner();
+    }
+
+    // 9. User Settings
+    match /settings/{settingId} {
+      allow read, write: if isDocOwner();
+    }
+
+    // 10. Billing Subscriptions
+    match /subscriptions/{subscriptionId} {
+      allow read, write: if isDocOwner();
+    }
+
+    // 11. Publish Jobs Queue
+    match /publishJobs/{jobId} {
+      allow read, write: if isDocOwner();
+    }
+    match /publish_jobs/{jobId} {
+      allow read, write: if isDocOwner();
+    }
+
+    // 12. Activity Logs
+    match /activityLogs/{activityId} {
+      allow read, write: if isDocOwner();
+    }
+    match /activity_logs/{activityId} {
+      allow read, write: if isDocOwner();
+    }
+
+    // 13. Activity
+    match /activity/{activityId} {
+      allow read, write: if isDocOwner();
+    }
+
+    // 14. Published Posts
+    match /publishedPosts/{postId} {
+      allow read, write: if isDocOwner();
+    }
+    match /published_posts/{postId} {
+      allow read, write: if isDocOwner();
+    }
+
+    // 15. Templates
+    match /templates/{templateId} {
+      allow read, write: if isDocOwner();
+    }
+  }
+}

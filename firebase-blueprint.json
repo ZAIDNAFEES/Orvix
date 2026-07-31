@@ -1,0 +1,395 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profiles",
+      "description": "User account information, metadata, login tracking, and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "provider": { "type": "string" },
+        "emailVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "lastLogin": { "type": "string", "format": "date-time" },
+        "lastActive": { "type": "string", "format": "date-time" },
+        "loginCount": { "type": "number" },
+        "lastLoginProvider": { "type": "string" },
+        "role": { "type": "string" },
+        "plan": { "type": "string" },
+        "status": { "type": "string" },
+        "clientMetadata": {
+          "type": "object",
+          "properties": {
+            "browser": { "type": "string" },
+            "browserVersion": { "type": "string" },
+            "operatingSystem": { "type": "string" },
+            "deviceType": { "type": "string" },
+            "screenResolution": { "type": "string" },
+            "language": { "type": "string" },
+            "timezone": { "type": "string" },
+            "colorScheme": { "type": "string" },
+            "appVersion": { "type": "string" },
+            "ipAddress": { "type": "string" },
+            "country": { "type": "string" },
+            "region": { "type": "string" },
+            "city": { "type": "string" }
+          }
+        }
+      },
+      "required": ["uid", "email", "provider", "role", "plan", "status"]
+    },
+    "socialAccounts": {
+      "title": "Connected Social Accounts",
+      "description": "Social media channels linked by the user via official OAuth 2.0 flows",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "platform": { "type": "string" },
+        "accountId": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "profileImage": { "type": "string" },
+        "accessToken": { "type": "string" },
+        "refreshToken": { "type": "string" },
+        "tokenExpiry": { "type": "string", "format": "date-time" },
+        "connectedAt": { "type": "string", "format": "date-time" },
+        "lastSync": { "type": "string", "format": "date-time" },
+        "status": { "type": "string" },
+        "accountName": { "type": "string" },
+        "handle": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "followersCount": { "type": "number" },
+        "permissions": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["id", "userId", "platform", "accountId", "username", "status"]
+    },
+    "posts": {
+      "title": "Social Posts",
+      "description": "Master posts created, scheduled, drafted, or published",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "content": { "type": "string" },
+        "mediaUrls": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "targetAccountIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "platforms": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "status": { "type": "string" },
+        "scheduledAt": { "type": "string", "format": "date-time" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "aiGenerated": { "type": "boolean" },
+        "hashtags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "firstComment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "content", "status"]
+    },
+    "scheduled_posts": {
+      "title": "Scheduled Posts Queue",
+      "description": "Dedicated schedule entries mapped for execution",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "scheduledAt": { "type": "string", "format": "date-time" },
+        "targetAccountIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "postId", "scheduledAt", "status"]
+    },
+    "drafts": {
+      "title": "Post Drafts",
+      "description": "Unpublished working drafts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "mediaUrls": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "content"]
+    },
+    "media": {
+      "title": "Media Library Assets",
+      "description": "Uploaded images, videos, and graphics metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "fileType": { "type": "string" },
+        "fileSize": { "type": "number" },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "fileName", "fileUrl"]
+    },
+    "analytics": {
+      "title": "Analytics Snapshot Records",
+      "description": "Engagement data, impressions, likes, and click logs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "impressions": { "type": "number" },
+        "likes": { "type": "number" },
+        "shares": { "type": "number" },
+        "clicks": { "type": "number" },
+        "recordedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "impressions", "likes"]
+    },
+    "notifications": {
+      "title": "User Notifications",
+      "description": "In-app alerts, published post confirmations, and system updates",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "title", "message"]
+    },
+    "settings": {
+      "title": "User & App Settings",
+      "description": "Personalization, default posting queues, and preferences",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "theme": { "type": "string" },
+        "timezone": { "type": "string" },
+        "defaultPlatforms": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "emailNotifications": { "type": "boolean" },
+        "autoHashtags": { "type": "boolean" }
+      },
+      "required": ["id", "userId"]
+    },
+    "subscriptions": {
+      "title": "User Subscriptions",
+      "description": "Plan entitlements, billing status, and limits",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "plan": { "type": "string" },
+        "status": { "type": "string" },
+        "currentPeriodEnd": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "plan", "status"]
+    },
+    "publishJobs": {
+      "title": "Publishing Queue Jobs",
+      "description": "Queued and active post dispatch execution records",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string" },
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "platform": { "type": "string" },
+        "accountId": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "finishedAt": { "type": "string", "format": "date-time" },
+        "platformPostId": { "type": "string" },
+        "publishedUrl": { "type": "string" },
+        "error": { "type": "string" },
+        "retryCount": { "type": "number" }
+      },
+      "required": ["jobId", "userId", "postId", "platform", "status"]
+    },
+    "activityLogs": {
+      "title": "System & Channel Activity Logs",
+      "description": "Audit trail of post publishing, retries, account connects, and failures",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "action": { "type": "string" },
+        "platform": { "type": "string" },
+        "accountName": { "type": "string" },
+        "status": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "details": { "type": "string" },
+        "postId": { "type": "string" }
+      },
+      "required": ["id", "userId", "action", "timestamp"]
+    },
+    "activity": {
+      "title": "Social Media Activity",
+      "description": "Realtime activity records of published, scheduled, failed, and draft posts",
+      "type": "object",
+      "properties": {
+        "activityId": { "type": "string" },
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "platform": { "type": "string" },
+        "status": { "type": "string" },
+        "error": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "publishedUrl": { "type": "string" },
+        "platformPostId": { "type": "string" }
+      },
+      "required": ["activityId", "userId", "postId", "platform", "status", "createdAt"]
+    },
+    "publishedPosts": {
+      "title": "Published Posts",
+      "description": "Historical record of published posts across platforms",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "userId": { "type": "string" },
+        "caption": { "type": "string" },
+        "media": { "type": "array", "items": { "type": "string" } },
+        "selectedPlatforms": { "type": "array", "items": { "type": "string" } },
+        "successfulPlatforms": { "type": "array", "items": { "type": "string" } },
+        "failedPlatforms": { "type": "array", "items": { "type": "string" } },
+        "platformPostIds": { "type": "object" },
+        "publishedUrls": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string" }
+      },
+      "required": ["postId", "userId", "caption", "createdAt", "publishedAt", "status"]
+    },
+    "post_versions": {
+      "title": "Post Version History",
+      "description": "Historical draft/post revision snapshots",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "postId": { "type": "string" },
+        "userId": { "type": "string" },
+        "content": { "type": "string" },
+        "mediaUrls": { "type": "array", "items": { "type": "string" } },
+        "targetAccountIds": { "type": "array", "items": { "type": "string" } },
+        "platforms": { "type": "array", "items": { "type": "string" } },
+        "hashtags": { "type": "array", "items": { "type": "string" } },
+        "firstComment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "postId", "userId", "content", "createdAt"]
+    },
+    "hashtag_collections": {
+      "title": "Hashtag Collections",
+      "description": "Saved groups of hashtags for easy insertion into captions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastUsedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "tags", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "User profiles and login metadata"
+    },
+    "/social_accounts/{accountId}": {
+      "schema": "social_accounts",
+      "description": "Connected social media channels"
+    },
+    "/posts/{postId}": {
+      "schema": "posts",
+      "description": "Master social media posts"
+    },
+    "/posts/{postId}/versions/{versionId}": {
+      "schema": "post_versions",
+      "description": "Historical snapshots for a post"
+    },
+    "/hashtag_collections/{collectionId}": {
+      "schema": "hashtag_collections",
+      "description": "Saved hashtag collections"
+    },
+    "/scheduled_posts/{scheduledPostId}": {
+      "schema": "scheduled_posts",
+      "description": "Scheduled post items"
+    },
+    "/drafts/{draftId}": {
+      "schema": "drafts",
+      "description": "Unpublished draft posts"
+    },
+    "/media/{mediaId}": {
+      "schema": "media",
+      "description": "Media library assets"
+    },
+    "/analytics/{analyticId}": {
+      "schema": "analytics",
+      "description": "Analytics performance snapshots"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "notifications",
+      "description": "In-app notifications"
+    },
+    "/settings/{settingId}": {
+      "schema": "settings",
+      "description": "User account settings"
+    },
+    "/subscriptions/{subscriptionId}": {
+      "schema": "subscriptions",
+      "description": "User billing and plan subscriptions"
+    },
+    "/publishJobs/{jobId}": {
+      "schema": "publishJobs",
+      "description": "Publishing queue jobs"
+    },
+    "/activityLogs/{activityId}": {
+      "schema": "activityLogs",
+      "description": "User activity audit logs"
+    },
+    "/activity/{activityId}": {
+      "schema": "activity",
+      "description": "Realtime post activity items"
+    },
+    "/publishedPosts/{postId}": {
+      "schema": "publishedPosts",
+      "description": "Historical record of published posts across platforms"
+    }
+  }
+}
